@@ -1,36 +1,24 @@
 
-name: Last Survivor V17 - Project Inspection
+name: Last Survivor V17 Inspection
 
 on:
   workflow_dispatch:
 
-permissions:
-  contents: read
-
 jobs:
   inspect:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Download project
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract game files
+      - name: Check game archive
         run: |
-          mkdir -p V17_Source
-          unzip -oq LastSurvivor_V16.zip -d V17_Source
-          echo "PROJECT FILES:"
-          find V17_Source -type f | sort > project-files.txt
-          cat project-files.txt
-          echo "TOTAL FILES:"
-          wc -l project-files.txt
-
-      - name: Save extracted project
-        uses: actions/upload-artifact@v4
-        with:
-          name: LastSurvivor-V17-Source
-          path: |
-            V17_Source/
-            project-files.txt
-          retention-days: 7
+          echo "Checking Last Survivor V16..."
+          if [ -f LastSurvivor_V16.zip ]; then
+            echo "ZIP archive found!"
+            unzip -t LastSurvivor_V16.zip
+          else
+            echo "ERROR: ZIP archive not found!"
+            exit 1
+          fi
           
