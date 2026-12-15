@@ -1,17 +1,28 @@
-# LAST SURVIVOR — Godot Foundation
+# LAST SURVIVOR — Godot Android Foundation
 
-This folder is a separate, reversible Godot proof-of-concept. It does not replace or delete the legacy Unity project or archived V16 ZIP.
+This is the active, reversible Android-first Godot implementation branch. The legacy Unity prototype and archived V16 ZIP remain preserved and untouched.
 
-## Current target
-- Godot 4.8 stable
-- 3D mobile renderer
-- Android-first project configuration
-- A minimal 3D scene used only to verify engine import and runtime startup
+## Verified build pipeline
+- Godot 4.8 stable.
+- Android debug APK export for arm64-v8a.
+- GitHub Actions verifies the APK exists and uploads it as `LAST-SURVIVOR-ANDROID-POC`.
+- The first verified artifact was exported and downloaded from Actions on 2026-12-15.
+- This is a development proof-of-concept, not a release build.
+
+## Current playable foundation
+- 3D CharacterBody player with third-person follow camera.
+- Keyboard directional movement for desktop validation.
+- On-screen virtual joystick for touch movement.
+- Right-side touch drag rotates the camera.
+- Basic ground collision and a rotating relic landmark.
 
 ## Current limitations
-- This is not the complete game.
-- No Android APK has been built yet.
-- No final characters, world assets, combat, save system, or multiplayer are included.
-- Android export validation is a separate build gate.
+- Placeholder capsule character and primitive environment only.
+- No final anime character assets, animation controller, combat, quests, save system, or LAN multiplayer yet.
+- Debug signing is temporary. A release build requires a deliberate signing/release process.
 
-The project is intentionally kept in its own directory so the existing archive and Unity prototype remain preserved.
+## Build
+The Android APK is built by the GitHub Actions workflow:
+`.github/workflows/godot-android-apk.yml`
+
+Do not overwrite the preserved legacy Unity project or archived ZIP when extending this branch.
