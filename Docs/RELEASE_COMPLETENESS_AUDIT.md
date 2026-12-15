@@ -21,6 +21,7 @@ This checklist is the release gate. A successful APK export proves only that the
 | First relic-to-gate quest | `Scripts/quest_manager.gd`, `interaction_controller.gd` | Minimal loop |
 | Local quest-stage persistence | Godot ConfigFile in user data | Partial; no versioned full-game save |
 | Interaction prompt | runtime HUD button and keyboard fallback | Prototype |
+| Collectible pickup | Memory Shard node, saved inventory count, HUD counter | One-item vertical-slice mechanic |
 
 ## 2. Release-blocking missing or incomplete systems
 
@@ -50,7 +51,7 @@ This checklist is the release gate. A successful APK export proves only that the
 
 ### Gameplay systems
 - [ ] Reusable interaction framework for objects, NPCs, doors, clues, and puzzle devices.
-- [ ] Item definitions, inventory, collection, inspection, and item-use rules.
+- [ ] Full item catalog, inventory screen, collection history, inspection, and item-use rules. (A single persistent Memory Shard pickup and counter now exist as a first implementation.)
 - [ ] Quest data model with prerequisites, branching outcomes where needed, rewards, and save persistence.
 - [ ] Character progression and ability unlocks.
 - [ ] Exploration/survival loop, resource tracking, safe rest/checkpoint rules, and balanced difficulty.
