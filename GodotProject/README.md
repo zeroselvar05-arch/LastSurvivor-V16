@@ -37,4 +37,4 @@ The headless import/startup check is defined in:
 Do not overwrite the preserved legacy Unity project or archived ZIP when extending this branch.
 
 ## Asset policy
-Only use original assets or third-party assets with a verified license and recorded attribution requirements. The current blockout uses built-in primitive meshes and materials, with no external asset dependencies or network calls.
+The curated candidate list, creator-page licence evidence, and import gates are maintained in `Docs/ASSET_REGISTRY.md`. No third-party pack has been imported yet; the current blockout still uses built-in primitive meshes and materials. Each pack must pass licence, Godot 4.8 import, visual consistency, and Android size/performance checks before inclusion.
