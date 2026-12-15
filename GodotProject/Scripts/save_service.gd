@@ -1,0 +1,52 @@
+extends Node
+## Versioned offline save service. Keeps the existing quest save compatible.
+## All writes stay in user:// and require no account or network connection.
+
+const SAVE_PATH := "user://last_survivor_save.cfg"
+const CURRENT_SCHEMA_VERSION := 1
+const QUEST_SECTION := "quests"
+const META_SECTION := "meta"
+
+var _data := ConfigFile.new()
+var _loaded := false
+
+func _ready() -> void:
+    _load_or_migrate()
+
+func _load_or_migrate() -> void:
+    var error := _data.load(SAVE_PATH)
+    if error != OK and error != ERR_FILE_NOT_FOUND:
+        push_error("SaveService: could not read save file (error %s)." % error)
+        _data = ConfigFile.new()
+    # Existing prototype saves had quest keys but no schema marker. Preserve
+    # their progress and mark them as schema 1 instead of resetting the player.
+    var old_version := int(_data.get_value(META_SECTION, "schema_version", 0))
+    if old_version > CURRENT_SCHEMA_VERSION:
+        push_warning("SaveService: save was created by a newer game version.")
+        _loaded = true
+        return
+    if old_version < CURRENT_SCHEMA_VERSION:
+        _data.set_value(META_SECTION, "schema_version", CURRENT_SCHEMA_VERSION)
+        _data.set_value(META_SECTION, "updated_unix", int(Time.get_unix_time_from_system()))
+        _write()
+    _loaded = true
+
+func get_quest_stage(quest_id: String, default_stage: int = 0, max_stage: int = 999) -> int:
+    if not _loaded:
+        _load_or_migrate()
+    return clampi(int(_data.get_value(QUEST_SECTION, quest_id, default_stage)), 0, max_stage)
+
+func set_quest_stage(quest_id: String, stage: int) -> bool:
+    if not _loaded:
+        _load_or_migrate()
+    _data.set_value(QUEST_SECTION, quest_id, maxi(stage, 0))
+    _data.set_value(META_SECTION, "schema_version", CURRENT_SCHEMA_VERSION)
+    _data.set_value(META_SECTION, "updated_unix", int(Time.get_unix_time_from_system()))
+    return _write()
+
+func _write() -> bool:
+    var error := _data.save(SAVE_PATH)
+    if error != OK:
+        push_error("SaveService: could not write save file (error %s)." % error)
+        return false
+    return true
