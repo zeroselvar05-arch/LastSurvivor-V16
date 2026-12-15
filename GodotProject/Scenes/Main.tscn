@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://Scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://Scenes/Player.tscn" id="2_player"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://Scripts/wayfinder.gd" id="7_wayfinder"]
 [ext_resource type="Script" path="res://Scripts/dialogue_controller.gd" id="8_dialogue"]
 [ext_resource type="Script" path="res://Scripts/waystone_puzzle.gd" id="9_waystone"]
+[ext_resource type="Script" path="res://Scripts/inventory_controller.gd" id="10_inventory"]
 
 [sub_resource type="StandardMaterial3D" id="Material_relic"]
 albedo_color = Color(0.25, 0.12, 0.55, 1)
@@ -116,3 +117,6 @@ script = ExtResource("8_dialogue")
 
 [node name="InteractionController" type="Node" parent="."]
 script = ExtResource("6_interaction")
+
+[node name="InventoryController" type="Node" parent="."]
+script = ExtResource("10_inventory")
