@@ -53,14 +53,14 @@ jobs:
 
       - name: Verify APK exists and is non-empty
         run: |
-          test -s GodotProject/build/LAST_SURVIVOR_POC.apk
-          file GodotProject/build/LAST_SURVIVOR_POC.apk
-          sha256sum GodotProject/build/LAST_SURVIVOR_POC.apk
+          test -s GodotProject/build/Android/LAST_SURVIVOR_POC.apk
+          file GodotProject/build/Android/LAST_SURVIVOR_POC.apk
+          sha256sum GodotProject/build/Android/LAST_SURVIVOR_POC.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: LAST-SURVIVOR-ANDROID-POC
-          path: GodotProject/build/LAST_SURVIVOR_POC.apk
+          path: GodotProject/build/Android/LAST_SURVIVOR_POC.apk
           if-no-files-found: error
           retention-days: 3
