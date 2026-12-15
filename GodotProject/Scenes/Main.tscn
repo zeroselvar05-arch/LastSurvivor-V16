@@ -1,6 +1,8 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://Scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://Scenes/Player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://Scripts/virtual_joystick.gd" id="3_joystick"]
 
 [sub_resource type="StandardMaterial3D" id="Material_relic"]
 albedo_color = Color(0.25, 0.12, 0.55, 1)
@@ -9,6 +11,8 @@ roughness = 0.3
 
 [sub_resource type="PlaneMesh" id="Plane_ground"]
 size = Vector2(24, 24)
+
+[sub_resource type="PlaneShape3D" id="Plane_collision"]
 
 [sub_resource type="BoxMesh" id="Box_relic"]
 material = SubResource("Material_relic")
@@ -22,15 +26,30 @@ rotation = Vector3(-0.9, -0.55, 0)
 light_energy = 1.4
 shadow_enabled = true
 
-[node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.939373, 0.342898, 0, -0.342898, 0.939373, 0, 3.2, 8.5)
-current = true
-fov = 55.0
-
 [node name="Ground" type="MeshInstance3D" parent="."]
 position = Vector3(0, -1.2, 0)
 mesh = SubResource("Plane_ground")
 
+[node name="GroundBody" type="StaticBody3D" parent="."]
+position = Vector3(0, -1.2, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GroundBody"]
+shape = SubResource("Plane_collision")
+
 [node name="Relic" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -2.5)
 mesh = SubResource("Box_relic")
-position = Vector3(0, 0, 0)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector3(0, -1.2, 3.5)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="VirtualJoystick" type="Control" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_joystick")
