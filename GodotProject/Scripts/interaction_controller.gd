@@ -26,6 +26,8 @@ func _ready() -> void:
     _create_hud()
     quest_manager.objective_changed.connect(_on_objective_changed)
     objective_label.text = quest_manager.get_objective()
+    # Keep the world state consistent with saved quest progress after relaunch.
+    relic.visible = int(quest_manager.stage) == 0
 
 func _create_hud() -> void:
     objective_label = Label.new()
@@ -78,8 +80,12 @@ func _horizontal_distance(a: Vector3, b: Vector3) -> float:
 func _on_interact_pressed() -> void:
     if current_target.is_empty() or quest_manager == null:
         return
+    var completed_target := current_target
     quest_manager.advance_quest()
+    if completed_target == "relic":
+        relic.hide()
     current_target = ""
+    interact_button.visible = false
 
 func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
