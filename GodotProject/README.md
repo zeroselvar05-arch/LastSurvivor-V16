@@ -26,3 +26,8 @@ The Android APK is built by the GitHub Actions workflow:
 `.github/workflows/godot-android-apk.yml`
 
 Do not overwrite the preserved legacy Unity project or archived ZIP when extending this branch.
+
+## Nexus Frontier environment blockout
+- Procedural low-poly ruins, seven waystones, a crystal garden, and the Nexus gate are generated at runtime.
+- The blockout uses built-in primitive meshes and materials; no external assets or network calls are required.
+- The ground and collision area have been expanded for the first exploration space.
