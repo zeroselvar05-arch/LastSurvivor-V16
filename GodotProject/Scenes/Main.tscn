@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://Scripts/main.gd" id="1_main"]
 
@@ -6,6 +6,9 @@
 albedo_color = Color(0.25, 0.12, 0.55, 1)
 metallic = 0.35
 roughness = 0.3
+
+[sub_resource type="PlaneMesh" id="Plane_ground"]
+size = Vector2(24, 24)
 
 [sub_resource type="BoxMesh" id="Box_relic"]
 material = SubResource("Material_relic")
@@ -26,8 +29,7 @@ fov = 55.0
 
 [node name="Ground" type="MeshInstance3D" parent="."]
 position = Vector3(0, -1.2, 0)
-mesh = PlaneMesh.new()
-scale = Vector3(12, 1, 12)
+mesh = SubResource("Plane_ground")
 
 [node name="Relic" type="MeshInstance3D" parent="."]
 mesh = SubResource("Box_relic")
