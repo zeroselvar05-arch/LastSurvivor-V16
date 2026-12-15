@@ -5,6 +5,7 @@ extends Node
 
 var player: Node3D
 var relic: Node3D
+var gate_target: Node3D
 var hud: CanvasLayer
 var quest_manager: Node
 var objective_label: Label
@@ -15,9 +16,10 @@ func _ready() -> void:
     var scene := get_tree().current_scene
     player = scene.get_node_or_null("Player") as Node3D
     relic = scene.get_node_or_null("Relic") as Node3D
+    gate_target = scene.get_node_or_null("NexusGateInteractionPoint") as Node3D
     hud = scene.get_node_or_null("HUD") as CanvasLayer
     quest_manager = scene.get_node_or_null("QuestManager")
-    if player == null or relic == null or hud == null or quest_manager == null:
+    if player == null or relic == null or gate_target == null or hud == null or quest_manager == null:
         push_error("InteractionController: required scene nodes are missing.")
         set_process(false)
         return
@@ -40,7 +42,6 @@ func _create_hud() -> void:
     interact_button = Button.new()
     interact_button.name = "InteractButton"
     interact_button.text = "INTERACT  /  تفاعل"
-    interact_button.position = Vector2(0, 0)
     interact_button.size = Vector2(220, 76)
     interact_button.anchor_left = 1.0
     interact_button.anchor_top = 1.0
@@ -67,8 +68,7 @@ func _find_target() -> String:
         return ""
     if stage == 0 and _horizontal_distance(player.global_position, relic.global_position) <= interaction_distance:
         return "relic"
-    var gate_position := Vector3(0.0, player.global_position.y, -10.0)
-    if stage == 1 and _horizontal_distance(player.global_position, gate_position) <= interaction_distance:
+    if stage == 1 and _horizontal_distance(player.global_position, gate_target.global_position) <= interaction_distance:
         return "gate"
     return ""
 
