@@ -1,8 +1,9 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://Scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://Scenes/Player.tscn" id="2_player"]
 [ext_resource type="Script" path="res://Scripts/virtual_joystick.gd" id="3_joystick"]
+[ext_resource type="Script" path="res://Scripts/nexus_frontier_builder.gd" id="4_environment"]
 
 [sub_resource type="StandardMaterial3D" id="Material_relic"]
 albedo_color = Color(0.25, 0.12, 0.55, 1)
@@ -10,9 +11,10 @@ metallic = 0.35
 roughness = 0.3
 
 [sub_resource type="PlaneMesh" id="Plane_ground"]
-size = Vector2(24, 24)
+size = Vector2(80, 80)
 
-[sub_resource type="WorldBoundaryShape3D" id="Plane_collision"]
+[sub_resource type="BoxShape3D" id="Plane_collision"]
+size = Vector3(80, 1, 80)
 
 [sub_resource type="BoxMesh" id="Box_relic"]
 material = SubResource("Material_relic")
@@ -35,6 +37,9 @@ position = Vector3(0, -1.2, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="GroundBody"]
 shape = SubResource("Plane_collision")
+
+[node name="EnvironmentBuilder" type="Node3D" parent="."]
+script = ExtResource("4_environment")
 
 [node name="Relic" type="MeshInstance3D" parent="."]
 position = Vector3(0, 0, -2.5)
