@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://Scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://Scenes/Player.tscn" id="2_player"]
@@ -6,6 +6,8 @@
 [ext_resource type="Script" path="res://Scripts/nexus_frontier_builder.gd" id="4_environment"]
 [ext_resource type="Script" path="res://Scripts/quest_manager.gd" id="5_quest"]
 [ext_resource type="Script" path="res://Scripts/interaction_controller.gd" id="6_interaction"]
+[ext_resource type="Script" path="res://Scripts/wayfinder.gd" id="7_wayfinder"]
+[ext_resource type="Script" path="res://Scripts/dialogue_controller.gd" id="8_dialogue"]
 
 [sub_resource type="StandardMaterial3D" id="Material_relic"]
 albedo_color = Color(0.25, 0.12, 0.55, 1)
@@ -69,6 +71,10 @@ position = Vector3(4.0, 0.0, -3.0)
 position = Vector3(0, 1.0, 0)
 mesh = SubResource("Sphere_memory_shard")
 
+[node name="NexusWayfinder" type="Node3D" parent="."]
+position = Vector3(-5.0, 0.0, -2.5)
+script = ExtResource("7_wayfinder")
+
 [node name="NexusGateInteractionPoint" type="Node3D" parent="."]
 position = Vector3(0, 0, -10.0)
 
@@ -88,6 +94,9 @@ script = ExtResource("3_joystick")
 
 [node name="QuestManager" type="Node" parent="."]
 script = ExtResource("5_quest")
+
+[node name="DialogueController" type="Node" parent="."]
+script = ExtResource("8_dialogue")
 
 [node name="InteractionController" type="Node" parent="."]
 script = ExtResource("6_interaction")
