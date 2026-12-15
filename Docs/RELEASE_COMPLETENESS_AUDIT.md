@@ -18,8 +18,8 @@ This checklist is the release gate. A successful APK export proves only that the
 | Basic 3D player capsule and follow camera | `Scenes/Player.tscn`, `Scripts/player_controller.gd` | Prototype |
 | Touch movement joystick and camera drag | `Scripts/virtual_joystick.gd`, player controller | Prototype |
 | Nexus Frontier blockout | `Scripts/nexus_frontier_builder.gd` | Prototype geometry |
-| First relic-to-gate quest | `Scripts/quest_manager.gd`, `interaction_controller.gd` | Minimal loop |
-| Local quest-stage persistence | Godot ConfigFile in user data | Partial; no versioned full-game save |
+| Nexus introductory quest | `Scripts/quest_manager.gd`, `interaction_controller.gd`; relic, three saved waystones, and gate | First multi-stage exploration loop |
+| Local quest, inventory, world-flag, and checkpoint persistence | SaveService ConfigFile schema 3 in user data | Partial; save slots and corruption recovery remain |
 | Interaction prompt | runtime HUD button and keyboard fallback | Prototype |
 | Nexus Wayfinder NPC | Stylized primitive guide character with proximity talk interaction | First NPC prototype |
 | Dialogue panel | Reusable bilingual dialogue panel with sequential lines and pause-safe UI | First dialogue framework; branching/choices remain missing |
