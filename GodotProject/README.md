@@ -36,5 +36,8 @@ The headless import/startup check is defined in:
 
 Do not overwrite the preserved legacy Unity project or archived ZIP when extending this branch.
 
+## Reuse-first engineering
+The external project audit, integration decisions, and security gates are documented in `Docs/REUSE_FIRST_ENGINEERING_AUDIT.md`. The project remains the stable production shell; external modules are only candidates until reviewed and tested.
+
 ## Asset policy
 The curated candidate list, creator-page licence evidence, and import gates are maintained in `Docs/ASSET_REGISTRY.md`. No third-party pack has been imported yet; the current blockout still uses built-in primitive meshes and materials. Each pack must pass licence, Godot 4.8 import, visual consistency, and Android size/performance checks before inclusion.
