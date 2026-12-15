@@ -1,14 +1,16 @@
 extends Node
-## Mobile-friendly interaction prompt and first-quest objective routing.
+## Mobile-friendly interactions, first quest, and persistent exploration pickups.
 
 @export var interaction_distance: float = 4.0
 
 var player: Node3D
 var relic: Node3D
+var memory_shard: Node3D
 var gate_target: Node3D
 var hud: CanvasLayer
 var quest_manager: Node
 var objective_label: Label
+var inventory_label: Label
 var interact_button: Button
 var current_target: String = ""
 
@@ -16,18 +18,20 @@ func _ready() -> void:
     var scene := get_tree().current_scene
     player = scene.get_node_or_null("Player") as Node3D
     relic = scene.get_node_or_null("Relic") as Node3D
+    memory_shard = scene.get_node_or_null("MemoryShard") as Node3D
     gate_target = scene.get_node_or_null("NexusGateInteractionPoint") as Node3D
     hud = scene.get_node_or_null("HUD") as CanvasLayer
     quest_manager = scene.get_node_or_null("QuestManager")
-    if player == null or relic == null or gate_target == null or hud == null or quest_manager == null:
+    if player == null or relic == null or memory_shard == null or gate_target == null or hud == null or quest_manager == null:
         push_error("InteractionController: required scene nodes are missing.")
         set_process(false)
         return
     _create_hud()
     quest_manager.objective_changed.connect(_on_objective_changed)
     objective_label.text = quest_manager.get_objective()
-    # Keep the world state consistent with saved quest progress after relaunch.
     relic.visible = int(quest_manager.stage) == 0
+    memory_shard.visible = SaveService.get_item_count("memory_shard") == 0
+    _refresh_inventory_label()
 
 func _create_hud() -> void:
     objective_label = Label.new()
@@ -40,6 +44,14 @@ func _create_hud() -> void:
     objective_label.add_theme_constant_override("shadow_offset_x", 2)
     objective_label.add_theme_constant_override("shadow_offset_y", 2)
     hud.add_child(objective_label)
+
+    inventory_label = Label.new()
+    inventory_label.name = "InventoryCounter"
+    inventory_label.position = Vector2(28, 124)
+    inventory_label.size = Vector2(420, 42)
+    inventory_label.add_theme_font_size_override("font_size", 20)
+    inventory_label.add_theme_color_override("font_color", Color(0.65, 0.9, 1.0))
+    hud.add_child(inventory_label)
 
     interact_button = Button.new()
     interact_button.name = "InteractButton"
@@ -63,12 +75,18 @@ func _process(_delta: float) -> void:
         return
     current_target = _find_target()
     interact_button.visible = not current_target.is_empty()
+    if current_target == "memory_shard":
+        interact_button.text = "COLLECT  /  اجمع"
+    else:
+        interact_button.text = "INTERACT  /  تفاعل"
 
 func _find_target() -> String:
+    if memory_shard.visible and _horizontal_distance(player.global_position, memory_shard.global_position) <= interaction_distance:
+        return "memory_shard"
     var stage: int = int(quest_manager.stage)
     if stage >= 2:
         return ""
-    if stage == 0 and _horizontal_distance(player.global_position, relic.global_position) <= interaction_distance:
+    if stage == 0 and relic.visible and _horizontal_distance(player.global_position, relic.global_position) <= interaction_distance:
         return "relic"
     if stage == 1 and _horizontal_distance(player.global_position, gate_target.global_position) <= interaction_distance:
         return "gate"
@@ -78,14 +96,27 @@ func _horizontal_distance(a: Vector3, b: Vector3) -> float:
     return Vector2(a.x, a.z).distance_to(Vector2(b.x, b.z))
 
 func _on_interact_pressed() -> void:
-    if current_target.is_empty() or quest_manager == null:
+    if current_target.is_empty():
         return
     var completed_target := current_target
+    if completed_target == "memory_shard":
+        if SaveService.add_item("memory_shard", 1):
+            memory_shard.hide()
+            _refresh_inventory_label()
+        current_target = ""
+        interact_button.visible = false
+        return
+    if quest_manager == null:
+        return
     quest_manager.advance_quest()
     if completed_target == "relic":
         relic.hide()
     current_target = ""
     interact_button.visible = false
+
+func _refresh_inventory_label() -> void:
+    if inventory_label != null:
+        inventory_label.text = "MEMORY SHARDS  /  شظايا الذاكرة: %d" % SaveService.get_item_count("memory_shard")
 
 func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
