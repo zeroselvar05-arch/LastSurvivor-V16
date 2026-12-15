@@ -9,6 +9,9 @@ var pause_button: Button
 var pause_panel: PanelContainer
 var status_label: Label
 var sensitivity_slider: HSlider
+var title_layer: CanvasLayer
+var title_panel: PanelContainer
+var hud_layer: CanvasLayer
 
 func _ready() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
@@ -19,6 +22,7 @@ func _ready() -> void:
     if dialogue_node != null:
         dialogue_node.process_mode = Node.PROCESS_MODE_ALWAYS
     _create_pause_menu()
+    _create_title_screen()
 
 func _process(delta: float) -> void:
     if relic.visible and not get_tree().paused:
@@ -29,6 +33,8 @@ func _notification(what: int) -> void:
         _save_checkpoint()
 
 func _unhandled_input(event: InputEvent) -> void:
+    if title_layer != null and title_layer.visible:
+        return
     if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
         _set_paused(not get_tree().paused)
         get_viewport().set_input_as_handled()
@@ -109,6 +115,75 @@ func _create_pause_menu() -> void:
     status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     status_label.add_theme_font_size_override("font_size", 14)
     layout.add_child(status_label)
+
+func _create_title_screen() -> void:
+    hud_layer = get_node_or_null("HUD") as CanvasLayer
+    if hud_layer != null:
+        hud_layer.visible = false
+
+    title_layer = CanvasLayer.new()
+    title_layer.name = "TitleScreenLayer"
+    title_layer.layer = 30
+    title_layer.process_mode = Node.PROCESS_MODE_ALWAYS
+    add_child(title_layer)
+
+    title_panel = PanelContainer.new()
+    title_panel.name = "TitlePanel"
+    title_panel.set_anchors_preset(Control.PRESET_CENTER)
+    title_panel.offset_left = -330
+    title_panel.offset_top = -250
+    title_panel.offset_right = 330
+    title_panel.offset_bottom = 250
+    title_panel.custom_minimum_size = Vector2(660, 500)
+    title_layer.add_child(title_panel)
+
+    var layout := VBoxContainer.new()
+    layout.add_theme_constant_override("separation", 20)
+    title_panel.add_child(layout)
+
+    var title := Label.new()
+    title.text = "LAST SURVIVOR"
+    title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    title.add_theme_font_size_override("font_size", 42)
+    title.add_theme_color_override("font_color", Color(0.78, 0.72, 1.0))
+    layout.add_child(title)
+
+    var subtitle := Label.new()
+    subtitle.text = "THE ECHOES OF THE NEXUS\nA journey across four forgotten realms"
+    subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    subtitle.add_theme_font_size_override("font_size", 20)
+    layout.add_child(subtitle)
+
+    var spacer := Control.new()
+    spacer.custom_minimum_size = Vector2(1, 18)
+    layout.add_child(spacer)
+
+    var enter_button := _make_menu_button("CONTINUE JOURNEY  /  متابعة الرحلة" if SaveService.has_saved_progress() else "BEGIN JOURNEY  /  ابدأ الرحلة")
+    enter_button.pressed.connect(_enter_game)
+    layout.add_child(enter_button)
+
+    var exit_button := _make_menu_button("EXIT  /  خروج")
+    exit_button.pressed.connect(func(): get_tree().quit())
+    layout.add_child(exit_button)
+
+    var footer := Label.new()
+    footer.text = "OFFLINE ADVENTURE  •  LOCAL SAVE"
+    footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    footer.add_theme_font_size_override("font_size", 14)
+    footer.add_theme_color_override("font_color", Color(0.55, 0.72, 0.86))
+    layout.add_child(footer)
+
+    pause_button.visible = false
+    get_tree().paused = true
+
+func _enter_game() -> void:
+    title_layer.visible = false
+    if hud_layer != null:
+        hud_layer.visible = true
+    pause_button.visible = true
+    get_tree().paused = false
+    if SaveService.get_player_checkpoint().is_empty():
+        _save_checkpoint()
 
 func _make_menu_button(caption: String) -> Button:
     var button := Button.new()

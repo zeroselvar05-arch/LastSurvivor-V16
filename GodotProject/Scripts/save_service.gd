@@ -3,7 +3,7 @@ extends Node
 ## All writes stay in user:// and require no account or network connection.
 
 const SAVE_PATH := "user://last_survivor_save.cfg"
-const CURRENT_SCHEMA_VERSION := 2
+const CURRENT_SCHEMA_VERSION := 3
 const QUEST_SECTION := "quests"
 const META_SECTION := "meta"
 
@@ -61,6 +61,14 @@ func add_item(item_id: String, amount: int = 1) -> bool:
         return true
     _data.set_value("inventory", item_id, previous_count)
     return false
+
+func has_saved_progress() -> bool:
+    if not _loaded:
+        _load_or_migrate()
+    return bool(_data.get_value("player", "has_checkpoint", false)) \
+        or int(_data.get_value(QUEST_SECTION, "echoes_of_the_forgotten", 0)) > 0 \
+        or int(_data.get_value("inventory", "memory_shard", 0)) > 0 \
+        or get_flag("waystone_east") or get_flag("waystone_north") or get_flag("waystone_west")
 
 func get_flag(flag_id: String, default_value: bool = false) -> bool:
     if not _loaded:

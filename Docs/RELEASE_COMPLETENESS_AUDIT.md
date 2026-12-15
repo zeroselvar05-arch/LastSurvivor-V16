@@ -23,7 +23,7 @@ This checklist is the release gate. A successful APK export proves only that the
 | Interaction prompt | runtime HUD button and keyboard fallback | Prototype |
 | Nexus Wayfinder NPC | Stylized primitive guide character with proximity talk interaction | First NPC prototype |
 | Dialogue panel | Reusable bilingual dialogue panel with sequential lines and pause-safe UI | First dialogue framework; branching/choices remain missing |
-| Three-waystone puzzle | Three independently saved waystone activations gate the Nexus gate objective | First persistent environmental puzzle |
+| Three-waystone puzzle | Three independently saved waystone activations gate the Nexus gate objective | First persistent environmental puzzle |\n| Title screen | Begin/continue entry flow, offline-save status, and exit action | Prototype shell; visual/safe-area polish remains |
 | Collectible pickup | Memory Shard node, saved inventory count, HUD counter | One-item vertical-slice mechanic |
 | Pause overlay | Runtime pause panel with resume, local checkpoint save, camera sensitivity | Prototype; device safe-area review pending |
 | Player checkpoint | Position and camera orientation restored from local save | Implemented; suspend/resume and corruption tests pending |
@@ -31,7 +31,7 @@ This checklist is the release gate. A successful APK export proves only that the
 ## 2. Release-blocking missing or incomplete systems
 
 ### Game shell and user experience
-- [ ] Title screen, new game, continue, and exit flow.
+- [ ] Production title screen, new game, continue, and exit flow. (A first title screen with begin/continue detection and exit is implemented; new-game reset/save-slot design remains.)
 - [ ] Production pause menu and safe resume behavior. (A prototype pause overlay and resume action now exist.)
 - [ ] Settings: audio, graphics/performance, language, controls, camera sensitivity. (A live camera-sensitivity slider now exists; persistence and broader settings remain.)
 - [ ] Save slots or a clearly defined single-save flow, versioned save schema, corruption recovery, and migration. (Schema 2 now stores quest, inventory, and player checkpoint state; robust backup/recovery remains.)
@@ -102,7 +102,7 @@ The game is not "complete" until:
 
 ## 4. Next implementation order
 
-1. Stabilize project shell: title/continue flow, production pause/settings, save recovery, and safe-area UI.
+1. Stabilize project shell: new-game/save-slot flow, production pause/settings, save recovery, and safe-area UI.
 2. Complete one polished vertical slice in Nexus Frontier: player presentation, exploration, NPC dialogue, collectible/inventory, puzzle, quest, checkpoint, and transition.
 3. Build the four realms using reusable world/quest/interaction systems and curated assets.
 4. Add campaign progression, audio, localization, and full offline save behavior.
