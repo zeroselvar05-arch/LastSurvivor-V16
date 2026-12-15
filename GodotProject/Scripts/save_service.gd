@@ -44,6 +44,24 @@ func set_quest_stage(quest_id: String, stage: int) -> bool:
     _data.set_value(META_SECTION, "updated_unix", int(Time.get_unix_time_from_system()))
     return _write()
 
+func get_item_count(item_id: String) -> int:
+    if not _loaded:
+        _load_or_migrate()
+    return maxi(int(_data.get_value("inventory", item_id, 0)), 0)
+
+func add_item(item_id: String, amount: int = 1) -> bool:
+    if item_id.strip_edges().is_empty() or amount <= 0:
+        return false
+    if not _loaded:
+        _load_or_migrate()
+    var previous_count := get_item_count(item_id)
+    _data.set_value("inventory", item_id, previous_count + amount)
+    _data.set_value(META_SECTION, "updated_unix", int(Time.get_unix_time_from_system()))
+    if _write():
+        return true
+    _data.set_value("inventory", item_id, previous_count)
+    return false
+
 func _write() -> bool:
     var error := _data.save(SAVE_PATH)
     if error != OK:
