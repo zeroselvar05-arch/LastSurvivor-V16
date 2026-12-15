@@ -15,7 +15,7 @@ This is the active, reversible Android-first Godot implementation branch. The le
 - On-screen virtual joystick for touch movement.
 - Right-side touch drag rotates the camera.
 - Procedural Nexus Frontier blockout: twelve ruin pillars, seven waystones, nine crystals, and the Nexus gate.
-- Relic-led opening quest: find the relic, awaken three independently saved waystones, then reach the Nexus gate.
+- Relic-led opening quest: find the relic, awaken three independently saved waystones, then reach the Nexus gate.\n- Title screen offers begin/continue based on locally saved progress; the HUD stays hidden until the player enters the world.
 - Local quest progress persistence using Godot ConfigFile in the user data directory.
 - Mobile interaction button and keyboard interaction fallback.
 - First Nexus Wayfinder NPC with proximity-based talk interaction.

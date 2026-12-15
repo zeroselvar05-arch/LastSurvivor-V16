@@ -21,6 +21,8 @@ func _ready() -> void:
     var dialogue_node := get_node_or_null("DialogueController")
     if dialogue_node != null:
         dialogue_node.process_mode = Node.PROCESS_MODE_ALWAYS
+        dialogue_node.dialogue_opened.connect(_on_dialogue_opened)
+        dialogue_node.dialogue_closed.connect(_on_dialogue_closed)
     _create_pause_menu()
     _create_title_screen()
 
@@ -184,6 +186,14 @@ func _enter_game() -> void:
     get_tree().paused = false
     if SaveService.get_player_checkpoint().is_empty():
         _save_checkpoint()
+
+func _on_dialogue_opened() -> void:
+    if pause_button != null:
+        pause_button.visible = false
+
+func _on_dialogue_closed() -> void:
+    if pause_button != null:
+        pause_button.visible = not get_tree().paused
 
 func _make_menu_button(caption: String) -> Button:
     var button := Button.new()

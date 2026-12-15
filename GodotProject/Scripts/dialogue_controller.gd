@@ -1,6 +1,9 @@
 extends Node
 ## Lightweight reusable bilingual dialogue panel for NPC conversations.
 
+signal dialogue_opened
+signal dialogue_closed
+
 var layer: CanvasLayer
 var panel: PanelContainer
 var title_label: Label
@@ -66,6 +69,7 @@ func start_dialogue(speaker: String, lines: PackedStringArray) -> void:
     active = true
     panel.visible = true
     get_tree().paused = true
+    dialogue_opened.emit()
     _show_current_line()
 
 func _show_current_line() -> void:
@@ -80,5 +84,6 @@ func _advance() -> void:
         active = false
         panel.visible = false
         get_tree().paused = false
+        dialogue_closed.emit()
         return
     _show_current_line()

@@ -107,6 +107,7 @@ func _find_target() -> String:
         return "wayfinder"
     if stage == 0 and relic.visible and _horizontal_distance(player.global_position, relic.global_position) <= interaction_distance:
         return "relic"
+    # Stage 2 is the gate stage after the three persistent waystone flags are complete.
     if stage == 2 and _horizontal_distance(player.global_position, gate_target.global_position) <= interaction_distance:
         return "gate"
     return ""
