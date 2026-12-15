@@ -14,6 +14,17 @@ Every asset pack must pass all of these checks before it enters the repository:
 6. Record source URL, creator, exact pack name, licence, attribution requirement, import date, files used, and any modifications below.
 7. Never commit credentials, private keys, or unrelated user files with asset packs.
 
+## Selected direction for the first environment pass
+
+The first environment pass will use only two free CC0 candidates, subject to archive inspection and Godot 4.8 import checks:
+
+1. **Kenney Nature Kit** — primary source for foliage, trees, rocks, and ground-side details around Nexus Frontier. The creator page lists 330 3D assets under CC0.
+2. **Kenney Modular Dungeon Kit** — selective source for ancient ruin and gate architecture. The creator page lists 40 modular 3D assets under CC0.
+
+These are environment-support packs, not the game's final anime art direction. I will use a small coherent subset, recolor and light it consistently, and keep the anime identity for original characters, effects, and key landmarks. No pack is considered integrated until its downloaded archive, included licence, file formats, and mobile import cost have been checked.
+
+Quaternius Stylized Nature MegaKit remains a backup only because the creator describes a mixed free/paid pack. Poly Haven remains a selective material source, not the main environment style.
+
 ## Approved candidate shortlist (not yet imported)
 
 | Priority | Pack / source | Planned use | Licence and availability evidence | Status |
