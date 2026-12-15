@@ -8,6 +8,8 @@ var relic: Node3D
 var memory_shard: Node3D
 var gate_target: Node3D
 var wayfinder: Node3D
+var waystones: Array[NexusWaystone] = []
+var current_waystone: NexusWaystone
 var hud: CanvasLayer
 var quest_manager: Node
 var dialogue_controller: Node
@@ -23,10 +25,13 @@ func _ready() -> void:
     memory_shard = scene.get_node_or_null("MemoryShard") as Node3D
     gate_target = scene.get_node_or_null("NexusGateInteractionPoint") as Node3D
     wayfinder = scene.get_node_or_null("NexusWayfinder") as Node3D
+    for waystone_node in get_tree().get_nodes_in_group("nexus_waystone"):
+        if waystone_node is NexusWaystone:
+            waystones.append(waystone_node)
     hud = scene.get_node_or_null("HUD") as CanvasLayer
     quest_manager = scene.get_node_or_null("QuestManager")
     dialogue_controller = scene.get_node_or_null("DialogueController")
-    if player == null or relic == null or memory_shard == null or gate_target == null or wayfinder == null or hud == null or quest_manager == null or dialogue_controller == null:
+    if player == null or relic == null or memory_shard == null or gate_target == null or wayfinder == null or waystones.size() != 3 or hud == null or quest_manager == null or dialogue_controller == null:
         push_error("InteractionController: required scene nodes are missing.")
         set_process(false)
         return
@@ -84,15 +89,22 @@ func _process(_delta: float) -> void:
             interact_button.text = "COLLECT  /  اجمع"
         "wayfinder":
             interact_button.text = "TALK  /  تحدث"
+        "waystone":
+            interact_button.text = "AWAKEN  /  تفعيل"
         _:
             interact_button.text = "INTERACT  /  تفاعل"
 
 func _find_target() -> String:
     if memory_shard.visible and _horizontal_distance(player.global_position, memory_shard.global_position) <= interaction_distance:
         return "memory_shard"
+    var stage: int = int(quest_manager.stage)
+    if stage == 1:
+        for waystone in waystones:
+            if not waystone.is_activated() and _horizontal_distance(player.global_position, waystone.global_position) <= interaction_distance:
+                current_waystone = waystone
+                return "waystone"
     if _horizontal_distance(player.global_position, wayfinder.global_position) <= interaction_distance + 0.8:
         return "wayfinder"
-    var stage: int = int(quest_manager.stage)
     if stage >= 2:
         return ""
     if stage == 0 and relic.visible and _horizontal_distance(player.global_position, relic.global_position) <= interaction_distance:
@@ -118,6 +130,15 @@ func _on_interact_pressed() -> void:
     if completed_target == "wayfinder":
         _talk_to_wayfinder()
         return
+    if completed_target == "waystone":
+        if current_waystone != null and current_waystone.activate():
+            quest_manager.refresh_objective()
+            if quest_manager.get_activated_waystone_count() >= 3:
+                quest_manager.advance_quest()
+        current_waystone = null
+        current_target = ""
+        interact_button.visible = false
+        return
     quest_manager.advance_quest()
     if completed_target == "relic":
         relic.hide()
@@ -135,9 +156,15 @@ func _talk_to_wayfinder() -> void:
             ])
         1:
             lines = PackedStringArray([
-                "You found the relic. Its light is answering the Nexus gate to the north.",
-                "Stand before the gate and interact with its seal. The path beyond is not ready to reveal itself yet.",
-                "لقد استجاب الأثر. اتجه إلى بوابة النكسوس وتفاعل مع ختمها."
+                "The relic has revealed three sleeping waystones around the ruins. Each one holds a fragment of the Nexus signal.",
+                "Find all three and awaken them. Their light will restore the path to the central gate.",
+                "لقد كشف الأثر عن ثلاثة أحجار نكسوس خامدة. ابحث عنها جميعاً وأعد إليها النور."
+            ])
+        2:
+            lines = PackedStringArray([
+                "All three waystones are awake. Their light has reached the central gate.",
+                "Return to the gate and interact with its seal to complete the first echo.",
+                "أصبحت الأحجار الثلاثة مضيئة. عد إلى البوابة المركزية وتفاعل مع ختمها."
             ])
         _:
             lines = PackedStringArray([
