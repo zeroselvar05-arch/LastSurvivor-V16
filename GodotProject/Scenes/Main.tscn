@@ -12,7 +12,7 @@ roughness = 0.3
 [sub_resource type="PlaneMesh" id="Plane_ground"]
 size = Vector2(24, 24)
 
-[sub_resource type="PlaneShape3D" id="Plane_collision"]
+[sub_resource type="WorldBoundaryShape3D" id="Plane_collision"]
 
 [sub_resource type="BoxMesh" id="Box_relic"]
 material = SubResource("Material_relic")
