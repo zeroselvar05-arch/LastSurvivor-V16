@@ -6,28 +6,35 @@ This is the active, reversible Android-first Godot implementation branch. The le
 - Godot 4.8 stable.
 - Android debug APK export for arm64-v8a.
 - GitHub Actions verifies the APK exists and uploads it as `LAST-SURVIVOR-ANDROID-POC`.
-- The first verified artifact was exported and downloaded from Actions on 2026-12-15.
-- This is a development proof-of-concept, not a release build.
+- The current proof-of-concept artifact has been downloaded and its ZIP/APK archive integrity checked.
+- This is a development proof-of-concept, not a release build or a device-tested final game.
 
 ## Current playable foundation
 - 3D CharacterBody player with third-person follow camera.
 - Keyboard directional movement for desktop validation.
 - On-screen virtual joystick for touch movement.
 - Right-side touch drag rotates the camera.
-- Basic ground collision and a rotating relic landmark.
+- Procedural Nexus Frontier blockout: twelve ruin pillars, seven waystones, nine crystals, and the Nexus gate.
+- Relic landmark with a two-stage first quest: find the relic, then reach the Nexus gate.
+- Local quest progress persistence using Godot ConfigFile in the user data directory.
+- Mobile interaction button and keyboard interaction fallback.
+- Ground collision aligned to the world-space floor plane.
 
 ## Current limitations
 - Placeholder capsule character and primitive environment only.
-- No final anime character assets, animation controller, combat, quests, save system, or LAN multiplayer yet.
-- Debug signing is temporary. A release build requires a deliberate signing/release process.
+- No final anime character art, production animation, peaceful companion AI, or LAN multiplayer yet.
+- The APK is arm64-v8a and debug-signed with a temporary key.
+- Archive integrity and CI startup/export checks do not replace a real-device play test.
+- A release build requires a deliberate signing and release process.
 
 ## Build
 The Android APK is built by the GitHub Actions workflow:
 `.github/workflows/godot-android-apk.yml`
 
+The headless import/startup check is defined in:
+`.github/workflows/godot-foundation.yml`
+
 Do not overwrite the preserved legacy Unity project or archived ZIP when extending this branch.
 
-## Nexus Frontier environment blockout
-- Procedural low-poly ruins, seven waystones, a crystal garden, and the Nexus gate are generated at runtime.
-- The blockout uses built-in primitive meshes and materials; no external assets or network calls are required.
-- The ground and collision area have been expanded for the first exploration space.
+## Asset policy
+Only use original assets or third-party assets with a verified license and recorded attribution requirements. The current blockout uses built-in primitive meshes and materials, with no external asset dependencies or network calls.
