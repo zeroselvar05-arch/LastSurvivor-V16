@@ -16,13 +16,13 @@ Every asset pack must pass all of these checks before it enters the repository:
 
 ## Approved candidate shortlist (not yet imported)
 
-| Priority | Pack / source | Planned use | Licence evidence | Status |
+| Priority | Pack / source | Planned use | Licence and availability evidence | Status |
 |---|---|---|---|---|
-| P0 | Quaternius — [Stylized Nature MegaKit](https://quaternius.com/packs/stylizednaturemegakit) | Nexus Frontier trees, plants, flowers, rocks and grass. The creator lists 116 models, glTF, a Godot implementation, and CC0. | Creator pack page states CC0 and Godot project version 4.3; target project is Godot 4.8. | Candidate; download and inspect before import |
-| P0 | Kenney — [Nature Kit](https://kenney.nl/assets/nature-kit) | Additional modular foliage and rocks if it visually matches the selected Quaternius set. | Creator page states CC0. | Candidate; visual compatibility pending |
-| P1 | Kenney — [Modular Dungeon Kit](https://kenney.nl/assets/modular-dungeon-kit) | Shadow Realm interior / ruin modules. | Creator page states CC0. | Candidate; world-fit pending |
-| P1 | Kenney — [Graveyard Kit](https://kenney.nl/assets/graveyard-kit) | Select atmospheric props for Shadow Realm only if they fit the game's tone. | Creator page states CC0. | Candidate; selective use only |
-| P1 | Poly Haven — [Asset Licence](https://polyhaven.com/en/license) | A small number of ground/rock PBR materials and environment lighting references, selectively stylized to avoid realism/style clash. | Creator states all assets are CC0. | Candidate; choose individual assets later |
+| P0 | Quaternius — [Stylized Nature MegaKit](https://quaternius.com/packs/stylizednaturemegakit) | Nexus Frontier trees, plants, flowers, rocks and grass. The creator lists 116 models, glTF, and CC0. | Creator page says 60–70% of the pack is free; the full source/engine implementation includes additional content and may require paid patron access. Only use the free download unless a complete free download is confirmed. | Best visual candidate; free subset must be inspected |
+| P0 | Kenney — [Nature Kit](https://kenney.nl/assets/nature-kit) | Additional foliage and rocks if they visually match the selected environment set. | Creator page states 330 assets under CC0 and offers a free download. | Strong free candidate; visual compatibility pending |
+| P1 | Kenney — [Modular Dungeon Kit](https://kenney.nl/assets/modular-dungeon-kit) | Shadow Realm interior / ruin modules. | Creator page states 40 assets under CC0 and offers a free download. | Strong free candidate; world-fit pending |
+| P1 | Kenney — [Graveyard Kit](https://kenney.nl/assets/graveyard-kit) | Select atmospheric environment props if they fit the game's tone. | Creator page states CC0. | Candidate; selective use only |
+| P1 | Poly Haven — [Asset Licence](https://polyhaven.com/en/license) | A small number of ground/rock PBR materials and environment lighting references, selectively adapted to avoid realism/style clash. | Creator states all assets are CC0, with no attribution requirement. | Candidate; choose individual assets later |
 
 ## Style and mobile budget
 
@@ -30,7 +30,8 @@ Every asset pack must pass all of these checks before it enters the repository:
 - Establish one shared palette, lighting setup, fog treatment, and material response so mixed packs read as one world.
 - Keep high-detail photoreal PBR assets out of stylized hero shots unless intentionally adapted.
 - Use glTF/GLB where available and test imported materials, scale, origin, and collision in Godot 4.8.
-- Keep the first Android slice light: only assets visible in Nexus Frontier should be packaged in the first scene. Other worlds are added as separate streamed scenes later.
+- Keep the first Android slice light: only assets visible in Nexus Frontier should be packaged in the first scene. Other worlds are added as separate scenes later.
+- Do not depend on a paid tier, account, or subscription for the core build.
 
 ## Import log
 
