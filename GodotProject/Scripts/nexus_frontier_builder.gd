@@ -2,13 +2,18 @@ extends Node3D
 ## First environment blockout for Nexus Frontier. All geometry is generated from primitives
 ## so the Android build has no external asset dependencies.
 
-var stone := _material(Color(0.16, 0.19, 0.29), 0.08, 0.88)
-var dark_stone := _material(Color(0.055, 0.065, 0.12), 0.18, 0.72)
-var rune_glow := _material(Color(0.18, 0.72, 0.95), 0.45, 0.28, true)
-var crystal_mat := _material(Color(0.46, 0.19, 0.9), 0.3, 0.25, true)
-var grass := _material(Color(0.075, 0.16, 0.17), 0.0, 1.0)
+var stone: StandardMaterial3D
+var dark_stone: StandardMaterial3D
+var rune_glow: StandardMaterial3D
+var crystal_mat: StandardMaterial3D
+var grass: StandardMaterial3D
 
 func _ready() -> void:
+    stone = _material(Color(0.16, 0.19, 0.29), 0.08, 0.88)
+    dark_stone = _material(Color(0.055, 0.065, 0.12), 0.18, 0.72)
+    rune_glow = _material(Color(0.18, 0.72, 0.95), 0.45, 0.28, true)
+    crystal_mat = _material(Color(0.46, 0.19, 0.9), 0.3, 0.25, true)
+    grass = _material(Color(0.075, 0.16, 0.17), 0.0, 1.0)
     _build_outer_ruins()
     _build_waystones()
     _build_crystal_garden()
