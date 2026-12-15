@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://Scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://Scenes/Player.tscn" id="2_player"]
@@ -21,6 +21,21 @@ size = Vector3(80, 0.2, 80)
 [sub_resource type="BoxMesh" id="Box_relic"]
 material = SubResource("Material_relic")
 size = Vector3(1.5, 2.2, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="Material_memory_shard"]
+albedo_color = Color(0.18, 0.78, 0.95, 1)
+metallic = 0.25
+roughness = 0.22
+emission_enabled = true
+emission = Color(0.12, 0.72, 1, 1)
+emission_energy_multiplier = 1.8
+
+[sub_resource type="SphereMesh" id="Sphere_memory_shard"]
+material = SubResource("Material_memory_shard")
+radius = 0.42
+height = 0.84
+radial_segments = 8
+rings = 4
 
 [node name="Main" type="Node3D"]
 script = ExtResource("1_main")
@@ -46,6 +61,13 @@ script = ExtResource("4_environment")
 [node name="Relic" type="MeshInstance3D" parent="."]
 position = Vector3(0, 1.1, -2.5)
 mesh = SubResource("Box_relic")
+
+[node name="MemoryShard" type="Node3D" parent="."]
+position = Vector3(4.0, 0.0, -3.0)
+
+[node name="ShardVisual" type="MeshInstance3D" parent="MemoryShard"]
+position = Vector3(0, 1.0, 0)
+mesh = SubResource("Sphere_memory_shard")
 
 [node name="NexusGateInteractionPoint" type="Node3D" parent="."]
 position = Vector3(0, 0, -10.0)
