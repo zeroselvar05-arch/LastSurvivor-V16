@@ -16,6 +16,12 @@ var camera_pitch: float = -0.12
 
 func _ready() -> void:
     camera_yaw = rotation.y
+    var checkpoint := SaveService.get_player_checkpoint()
+    if not checkpoint.is_empty():
+        global_position = checkpoint.get("position", global_position)
+        camera_yaw = float(checkpoint.get("yaw", camera_yaw))
+        camera_pitch = float(checkpoint.get("pitch", camera_pitch))
+        rotation.y = camera_yaw
     camera_pivot.rotation.x = camera_pitch
     var hud := get_tree().current_scene.get_node_or_null("HUD")
     if hud != null:
