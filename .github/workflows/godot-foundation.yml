@@ -12,6 +12,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: godot-foundation-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   godot-import-and-startup:
     name: Import and headless startup check
@@ -21,12 +25,22 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Download Godot 4.8 stable
+      - name: Cache Godot 4.8 executable
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/godot
+          key: godot-4.8-stable-linux-x86_64
+
+      - name: Download Godot 4.8 stable when cache is empty
         run: |
           mkdir -p "$RUNNER_TEMP/godot"
-          curl -L --fail --retry 3             "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip"             -o "$RUNNER_TEMP/godot/godot.zip"
-          unzip -q "$RUNNER_TEMP/godot/godot.zip" -d "$RUNNER_TEMP/godot"
-          chmod +x "$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64"
+          if [ ! -x "$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64" ]; then
+            curl -L --fail --retry 3 \
+              "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip" \
+              -o "$RUNNER_TEMP/godot/godot.zip"
+            unzip -q "$RUNNER_TEMP/godot/godot.zip" -d "$RUNNER_TEMP/godot"
+            chmod +x "$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64"
+          fi
           echo "$RUNNER_TEMP/godot" >> "$GITHUB_PATH"
 
       - name: Verify project import and scripts
