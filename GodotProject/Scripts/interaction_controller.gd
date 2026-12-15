@@ -105,11 +105,9 @@ func _find_target() -> String:
                 return "waystone"
     if _horizontal_distance(player.global_position, wayfinder.global_position) <= interaction_distance + 0.8:
         return "wayfinder"
-    if stage >= 2:
-        return ""
     if stage == 0 and relic.visible and _horizontal_distance(player.global_position, relic.global_position) <= interaction_distance:
         return "relic"
-    if stage == 1 and _horizontal_distance(player.global_position, gate_target.global_position) <= interaction_distance:
+    if stage == 2 and _horizontal_distance(player.global_position, gate_target.global_position) <= interaction_distance:
         return "gate"
     return ""
 
