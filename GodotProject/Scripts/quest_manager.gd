@@ -1,16 +1,18 @@
 extends Node
-## Persistent first-quest state for the offline-first prototype.
+## First-quest progression backed by the versioned offline SaveService.
 
 signal objective_changed(text: String)
 signal quest_completed
 
-const SAVE_PATH := "user://last_survivor_save.cfg"
 const QUEST_ID := "echoes_of_the_forgotten"
+const FINAL_STAGE := 2
 var stage: int = 0
 
 func _ready() -> void:
-    _load_progress()
+    stage = SaveService.get_quest_stage(QUEST_ID, 0, FINAL_STAGE)
     objective_changed.emit(get_objective())
+    if stage >= FINAL_STAGE:
+        quest_completed.emit()
 
 func get_objective() -> String:
     match stage:
@@ -22,21 +24,12 @@ func get_objective() -> String:
             return "ECHOES OF THE FORGOTTEN\nQuest complete — the Nexus has awakened."
 
 func advance_quest() -> void:
-    if stage >= 2:
+    if stage >= FINAL_STAGE:
         return
-    stage += 1
-    _save_progress()
+    var next_stage := mini(stage + 1, FINAL_STAGE)
+    if not SaveService.set_quest_stage(QUEST_ID, next_stage):
+        return
+    stage = next_stage
     objective_changed.emit(get_objective())
-    if stage == 2:
+    if stage == FINAL_STAGE:
         quest_completed.emit()
-
-func _load_progress() -> void:
-    var config := ConfigFile.new()
-    var error := config.load(SAVE_PATH)
-    if error == OK:
-        stage = clampi(int(config.get_value("quests", QUEST_ID, 0)), 0, 2)
-
-func _save_progress() -> void:
-    var config := ConfigFile.new()
-    config.set_value("quests", QUEST_ID, stage)
-    config.save(SAVE_PATH)
