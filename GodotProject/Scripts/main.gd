@@ -12,6 +12,12 @@ var sensitivity_slider: HSlider
 
 func _ready() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
+    for child in get_children():
+        if child.name != "DialogueController":
+            child.process_mode = Node.PROCESS_MODE_PAUSABLE
+    var dialogue_node := get_node_or_null("DialogueController")
+    if dialogue_node != null:
+        dialogue_node.process_mode = Node.PROCESS_MODE_ALWAYS
     _create_pause_menu()
 
 func _process(delta: float) -> void:
