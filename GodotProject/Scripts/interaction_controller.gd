@@ -1,5 +1,5 @@
 extends Node
-## Mobile-friendly interactions, first quest, and persistent exploration pickups.
+## Mobile interactions, first quest, persistent pickup, and NPC dialogue.
 
 @export var interaction_distance: float = 4.0
 
@@ -7,8 +7,10 @@ var player: Node3D
 var relic: Node3D
 var memory_shard: Node3D
 var gate_target: Node3D
+var wayfinder: Node3D
 var hud: CanvasLayer
 var quest_manager: Node
+var dialogue_controller: Node
 var objective_label: Label
 var inventory_label: Label
 var interact_button: Button
@@ -20,9 +22,11 @@ func _ready() -> void:
     relic = scene.get_node_or_null("Relic") as Node3D
     memory_shard = scene.get_node_or_null("MemoryShard") as Node3D
     gate_target = scene.get_node_or_null("NexusGateInteractionPoint") as Node3D
+    wayfinder = scene.get_node_or_null("NexusWayfinder") as Node3D
     hud = scene.get_node_or_null("HUD") as CanvasLayer
     quest_manager = scene.get_node_or_null("QuestManager")
-    if player == null or relic == null or memory_shard == null or gate_target == null or hud == null or quest_manager == null:
+    dialogue_controller = scene.get_node_or_null("DialogueController")
+    if player == null or relic == null or memory_shard == null or gate_target == null or wayfinder == null or hud == null or quest_manager == null or dialogue_controller == null:
         push_error("InteractionController: required scene nodes are missing.")
         set_process(false)
         return
@@ -71,18 +75,23 @@ func _create_hud() -> void:
     hud.add_child(interact_button)
 
 func _process(_delta: float) -> void:
-    if player == null or quest_manager == null:
+    if player == null or quest_manager == null or dialogue_controller.active:
         return
     current_target = _find_target()
     interact_button.visible = not current_target.is_empty()
-    if current_target == "memory_shard":
-        interact_button.text = "COLLECT  /  اجمع"
-    else:
-        interact_button.text = "INTERACT  /  تفاعل"
+    match current_target:
+        "memory_shard":
+            interact_button.text = "COLLECT  /  اجمع"
+        "wayfinder":
+            interact_button.text = "TALK  /  تحدث"
+        _:
+            interact_button.text = "INTERACT  /  تفاعل"
 
 func _find_target() -> String:
     if memory_shard.visible and _horizontal_distance(player.global_position, memory_shard.global_position) <= interaction_distance:
         return "memory_shard"
+    if _horizontal_distance(player.global_position, wayfinder.global_position) <= interaction_distance + 0.8:
+        return "wayfinder"
     var stage: int = int(quest_manager.stage)
     if stage >= 2:
         return ""
@@ -96,7 +105,7 @@ func _horizontal_distance(a: Vector3, b: Vector3) -> float:
     return Vector2(a.x, a.z).distance_to(Vector2(b.x, b.z))
 
 func _on_interact_pressed() -> void:
-    if current_target.is_empty():
+    if current_target.is_empty() or dialogue_controller.active:
         return
     var completed_target := current_target
     if completed_target == "memory_shard":
@@ -106,13 +115,37 @@ func _on_interact_pressed() -> void:
         current_target = ""
         interact_button.visible = false
         return
-    if quest_manager == null:
+    if completed_target == "wayfinder":
+        _talk_to_wayfinder()
         return
     quest_manager.advance_quest()
     if completed_target == "relic":
         relic.hide()
     current_target = ""
     interact_button.visible = false
+
+func _talk_to_wayfinder() -> void:
+    var lines := PackedStringArray()
+    match int(quest_manager.stage):
+        0:
+            lines = PackedStringArray([
+                "Traveler, welcome to the quiet edge of the Nexus. The four realms once shared one path.",
+                "A relic rests among these ruins. Find it, and the old gate may remember its purpose.",
+                "تذكّر: لا تحتاج إلى العجلة. استكشف المكان وابحث عن الأثر القديم."
+            ])
+        1:
+            lines = PackedStringArray([
+                "You found the relic. Its light is answering the Nexus gate to the north.",
+                "Stand before the gate and interact with its seal. The path beyond is not ready to reveal itself yet.",
+                "لقد استجاب الأثر. اتجه إلى بوابة النكسوس وتفاعل مع ختمها."
+            ])
+        _:
+            lines = PackedStringArray([
+                "The Nexus has awakened. This is only the first echo of a much larger journey.",
+                "Beyond these ruins lie four realms, each holding a different memory of the Great Fracture.",
+                "لقد بدأت الرحلة الحقيقية. ستقودنا آثار النكسوس إلى العوالم الأربعة."
+            ])
+    dialogue_controller.start_dialogue("NEXUS WAYFINDER  /  مرشد النكسوس", lines)
 
 func _refresh_inventory_label() -> void:
     if inventory_label != null:
