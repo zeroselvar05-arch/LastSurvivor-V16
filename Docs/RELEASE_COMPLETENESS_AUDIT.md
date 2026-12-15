@@ -21,6 +21,8 @@ This checklist is the release gate. A successful APK export proves only that the
 | First relic-to-gate quest | `Scripts/quest_manager.gd`, `interaction_controller.gd` | Minimal loop |
 | Local quest-stage persistence | Godot ConfigFile in user data | Partial; no versioned full-game save |
 | Interaction prompt | runtime HUD button and keyboard fallback | Prototype |
+| Nexus Wayfinder NPC | Stylized primitive guide character with proximity talk interaction | First NPC prototype |
+| Dialogue panel | Reusable bilingual dialogue panel with sequential lines and pause-safe UI | First dialogue framework; branching/choices remain missing |
 | Collectible pickup | Memory Shard node, saved inventory count, HUD counter | One-item vertical-slice mechanic |
 | Pause overlay | Runtime pause panel with resume, local checkpoint save, camera sensitivity | Prototype; device safe-area review pending |
 | Player checkpoint | Position and camera orientation restored from local save | Implemented; suspend/resume and corruption tests pending |
@@ -46,13 +48,13 @@ This checklist is the release gate. A successful APK export proves only that the
 - [ ] Nexus hub expanded beyond the current small blockout.
 - [ ] Shadow Realm, Magic Realm, Slayer Realm, and Dragon Realm built as distinct playable regions.
 - [ ] Traversal/transition system between regions and return-to-Nexus flow.
-- [ ] Main story arc, chapter objectives, dialogue, NPCs, and companion interactions.
+- [ ] Main story arc, chapter objectives, dialogue, NPCs, and companion interactions. (A first Nexus guide NPC and reusable linear dialogue panel now exist; branching, choices, and story content remain.)
 - [ ] Side quests, environmental puzzles, discoveries, collectibles, and rewards.
 - [ ] World map, navigation cues, landmarks, and quest tracking.
 - [ ] Production environment art, lighting, sky, weather/ambient effects, and optimized collision.
 
 ### Gameplay systems
-- [ ] Reusable interaction framework for objects, NPCs, doors, clues, and puzzle devices.
+- [ ] Reusable interaction framework for objects, NPCs, doors, clues, and puzzle devices. (The first NPC proximity interaction now shares the mobile interaction control; generalized interactable interfaces remain.)
 - [ ] Full item catalog, inventory screen, collection history, inspection, and item-use rules. (A single persistent Memory Shard pickup and counter now exist as a first implementation.)
 - [ ] Quest data model with prerequisites, branching outcomes where needed, rewards, and save persistence.
 - [ ] Character progression and ability unlocks.
