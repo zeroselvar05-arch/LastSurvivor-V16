@@ -7,6 +7,9 @@ config/name="LAST SURVIVOR"
 run/main_scene="res://Scenes/Main.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 
+[autoload]
+SaveService="*res://Scripts/save_service.gd"
+
 [display]
 window/size/viewport_width=1280
 window/size/viewport_height=720
