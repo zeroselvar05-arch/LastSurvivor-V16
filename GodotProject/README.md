@@ -20,6 +20,10 @@ This is the active, reversible Android-first Godot implementation branch. The le
 - Mobile interaction button and keyboard interaction fallback.
 - Ground collision aligned to the world-space floor plane.
 
+## Release completeness
+
+The project is currently a prototype foundation, not a complete game. The release-blocking feature checklist and acceptance gates are maintained in `Docs/RELEASE_COMPLETENESS_AUDIT.md`. A successful APK export is not a completion claim.
+
 ## Current limitations
 - Placeholder capsule character and primitive environment only.
 - No final anime character art, production animation, peaceful companion AI, or LAN multiplayer yet.
