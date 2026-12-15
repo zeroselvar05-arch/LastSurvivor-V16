@@ -22,14 +22,16 @@ This checklist is the release gate. A successful APK export proves only that the
 | Local quest-stage persistence | Godot ConfigFile in user data | Partial; no versioned full-game save |
 | Interaction prompt | runtime HUD button and keyboard fallback | Prototype |
 | Collectible pickup | Memory Shard node, saved inventory count, HUD counter | One-item vertical-slice mechanic |
+| Pause overlay | Runtime pause panel with resume, local checkpoint save, camera sensitivity | Prototype; device safe-area review pending |
+| Player checkpoint | Position and camera orientation restored from local save | Implemented; suspend/resume and corruption tests pending |
 
 ## 2. Release-blocking missing or incomplete systems
 
 ### Game shell and user experience
 - [ ] Title screen, new game, continue, and exit flow.
-- [ ] Pause menu and safe resume behavior.
-- [ ] Settings: audio, graphics/performance, language, controls, camera sensitivity.
-- [ ] Save slots or a clearly defined single-save flow, versioned save schema, corruption recovery, and migration.
+- [ ] Production pause menu and safe resume behavior. (A prototype pause overlay and resume action now exist.)
+- [ ] Settings: audio, graphics/performance, language, controls, camera sensitivity. (A live camera-sensitivity slider now exists; persistence and broader settings remain.)
+- [ ] Save slots or a clearly defined single-save flow, versioned save schema, corruption recovery, and migration. (Schema 2 now stores quest, inventory, and player checkpoint state; robust backup/recovery remains.)
 - [ ] Android safe-area handling, different aspect ratios, back-button behavior, and touch target sizing.
 - [ ] Loading screens, scene transitions, and graceful error handling.
 
@@ -97,7 +99,7 @@ The game is not "complete" until:
 
 ## 4. Next implementation order
 
-1. Stabilize project shell: title/pause/settings, save service, safe-area UI.
+1. Stabilize project shell: title/continue flow, production pause/settings, save recovery, and safe-area UI.
 2. Complete one polished vertical slice in Nexus Frontier: player presentation, exploration, NPC dialogue, collectible/inventory, puzzle, quest, checkpoint, and transition.
 3. Build the four realms using reusable world/quest/interaction systems and curated assets.
 4. Add campaign progression, audio, localization, and full offline save behavior.
