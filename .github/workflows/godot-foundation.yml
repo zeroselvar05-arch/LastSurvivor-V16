@@ -1,0 +1,38 @@
+name: LAST SURVIVOR - Godot Foundation Check
+
+on:
+  push:
+    branches:
+      - production/godot-foundation
+    paths:
+      - "GodotProject/**"
+      - ".github/workflows/godot-foundation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  godot-import-and-startup:
+    name: Import and headless startup check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Download Godot 4.8 stable
+        run: |
+          mkdir -p "$RUNNER_TEMP/godot"
+          curl -L --fail --retry 3             "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip"             -o "$RUNNER_TEMP/godot/godot.zip"
+          unzip -q "$RUNNER_TEMP/godot/godot.zip" -d "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64"
+          echo "$RUNNER_TEMP/godot" >> "$GITHUB_PATH"
+
+      - name: Verify project import and scripts
+        run: |
+          Godot_v4.8-stable_linux.x86_64 --headless --editor --path GodotProject --quit
+
+      - name: Verify scene startup
+        run: |
+          Godot_v4.8-stable_linux.x86_64 --headless --path GodotProject --quit-after 3
