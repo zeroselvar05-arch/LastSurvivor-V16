@@ -3,7 +3,7 @@ extends Node
 ## All writes stay in user:// and require no account or network connection.
 
 const SAVE_PATH := "user://last_survivor_save.cfg"
-const CURRENT_SCHEMA_VERSION := 1
+const CURRENT_SCHEMA_VERSION := 2
 const QUEST_SECTION := "quests"
 const META_SECTION := "meta"
 
@@ -61,6 +61,28 @@ func add_item(item_id: String, amount: int = 1) -> bool:
         return true
     _data.set_value("inventory", item_id, previous_count)
     return false
+
+func get_player_checkpoint() -> Dictionary:
+    if not _loaded:
+        _load_or_migrate()
+    if not bool(_data.get_value("player", "has_checkpoint", false)):
+        return {}
+    return {
+        "position": _data.get_value("player", "position", Vector3.ZERO),
+        "yaw": float(_data.get_value("player", "yaw", 0.0)),
+        "pitch": float(_data.get_value("player", "pitch", -0.12))
+    }
+
+func save_player_checkpoint(position: Vector3, yaw: float, pitch: float) -> bool:
+    if not _loaded:
+        _load_or_migrate()
+    _data.set_value("player", "has_checkpoint", true)
+    _data.set_value("player", "position", position)
+    _data.set_value("player", "yaw", yaw)
+    _data.set_value("player", "pitch", pitch)
+    _data.set_value(META_SECTION, "schema_version", CURRENT_SCHEMA_VERSION)
+    _data.set_value(META_SECTION, "updated_unix", int(Time.get_unix_time_from_system()))
+    return _write()
 
 func _write() -> bool:
     var error := _data.save(SAVE_PATH)
