@@ -62,6 +62,21 @@ func add_item(item_id: String, amount: int = 1) -> bool:
     _data.set_value("inventory", item_id, previous_count)
     return false
 
+func get_flag(flag_id: String, default_value: bool = false) -> bool:
+    if not _loaded:
+        _load_or_migrate()
+    return bool(_data.get_value("flags", flag_id, default_value))
+
+func set_flag(flag_id: String, value: bool) -> bool:
+    if flag_id.strip_edges().is_empty():
+        return false
+    if not _loaded:
+        _load_or_migrate()
+    _data.set_value("flags", flag_id, value)
+    _data.set_value(META_SECTION, "schema_version", CURRENT_SCHEMA_VERSION)
+    _data.set_value(META_SECTION, "updated_unix", int(Time.get_unix_time_from_system()))
+    return _write()
+
 func get_player_checkpoint() -> Dictionary:
     if not _loaded:
         _load_or_migrate()
