@@ -18,6 +18,8 @@ This is the active, reversible Android-first Godot implementation branch. The le
 - Relic landmark with a two-stage first quest: find the relic, then reach the Nexus gate.
 - Local quest progress persistence using Godot ConfigFile in the user data directory.
 - Mobile interaction button and keyboard interaction fallback.
+- First Nexus Wayfinder NPC with proximity-based talk interaction.
+- Reusable bilingual linear dialogue panel with pause-safe presentation.
 - Ground collision aligned to the world-space floor plane.
 
 ## Release completeness
