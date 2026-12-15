@@ -19,7 +19,9 @@ This is the active, reversible Android-first Godot implementation branch. The le
 - Local quest progress persistence using Godot ConfigFile in the user data directory.
 - Mobile interaction button and keyboard interaction fallback.
 - First Nexus Wayfinder NPC with proximity-based talk interaction.
-- Reusable bilingual linear dialogue panel with pause-safe presentation.\n- First title screen with begin/continue detection and exit action.\n- Persistent three-waystone puzzle gating the Nexus gate objective.
+- Reusable bilingual linear dialogue panel with pause-safe presentation.
+- First title screen with begin/continue detection and exit action.
+- Persistent three-waystone puzzle gating the Nexus gate objective.
 - Ground collision aligned to the world-space floor plane.
 
 ## Release completeness

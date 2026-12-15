@@ -19,7 +19,7 @@ func _load_or_migrate() -> void:
         push_error("SaveService: could not read save file (error %s)." % error)
         _data = ConfigFile.new()
     # Existing prototype saves had quest keys but no schema marker. Preserve
-    # their progress and mark them as schema 1 instead of resetting the player.
+    # their progress and migrate them to the current schema instead of resetting the player.
     var old_version := int(_data.get_value(META_SECTION, "schema_version", 0))
     if old_version > CURRENT_SCHEMA_VERSION:
         push_warning("SaveService: save was created by a newer game version.")
