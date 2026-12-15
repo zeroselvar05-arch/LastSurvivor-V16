@@ -23,6 +23,7 @@ This checklist is the release gate. A successful APK export proves only that the
 | Interaction prompt | runtime HUD button and keyboard fallback | Prototype |
 | Nexus Wayfinder NPC | Stylized primitive guide character with proximity talk interaction | First NPC prototype |
 | Dialogue panel | Reusable bilingual dialogue panel with sequential lines and pause-safe UI | First dialogue framework; branching/choices remain missing |
+| Three-waystone puzzle | Three independently saved waystone activations gate the Nexus gate objective | First persistent environmental puzzle |
 | Collectible pickup | Memory Shard node, saved inventory count, HUD counter | One-item vertical-slice mechanic |
 | Pause overlay | Runtime pause panel with resume, local checkpoint save, camera sensitivity | Prototype; device safe-area review pending |
 | Player checkpoint | Position and camera orientation restored from local save | Implemented; suspend/resume and corruption tests pending |
@@ -49,14 +50,14 @@ This checklist is the release gate. A successful APK export proves only that the
 - [ ] Shadow Realm, Magic Realm, Slayer Realm, and Dragon Realm built as distinct playable regions.
 - [ ] Traversal/transition system between regions and return-to-Nexus flow.
 - [ ] Main story arc, chapter objectives, dialogue, NPCs, and companion interactions. (A first Nexus guide NPC and reusable linear dialogue panel now exist; branching, choices, and story content remain.)
-- [ ] Side quests, environmental puzzles, discoveries, collectibles, and rewards.
+- [ ] Side quests, environmental puzzles, discoveries, collectibles, and rewards. (A three-stone persistent Nexus puzzle now gates the first quest's final gate interaction.)
 - [ ] World map, navigation cues, landmarks, and quest tracking.
 - [ ] Production environment art, lighting, sky, weather/ambient effects, and optimized collision.
 
 ### Gameplay systems
 - [ ] Reusable interaction framework for objects, NPCs, doors, clues, and puzzle devices. (The first NPC proximity interaction now shares the mobile interaction control; generalized interactable interfaces remain.)
 - [ ] Full item catalog, inventory screen, collection history, inspection, and item-use rules. (A single persistent Memory Shard pickup and counter now exist as a first implementation.)
-- [ ] Quest data model with prerequisites, branching outcomes where needed, rewards, and save persistence.
+- [ ] Quest data model with prerequisites, branching outcomes where needed, rewards, and save persistence. (The opening quest now has a relic prerequisite, three saved waystone flags, a gate stage, and completion state; reusable branching/reward data remains.)
 - [ ] Character progression and ability unlocks.
 - [ ] Exploration/survival loop, resource tracking, safe rest/checkpoint rules, and balanced difficulty.
 - [ ] Tutorial/onboarding that teaches controls and core systems.
